@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-dark: #04080e;
+    --card-bg: #0d141d;
+    --input-bg: #1c2633;
+    --neon-cyan: #00e5ff;
+    --text-muted: #8b949e;
+    --overlay-grad-1: #073543;
+    --overlay-grad-2: #031822;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-card {
+    position: relative;
+    width: 850px;
+    height: 520px;
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.1); 
+    overflow: hidden; 
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px;
+    transition: all 0.6s ease-in-out;
+}
+
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sign-in-container { left: 0; z-index: 2; opacity: 1; transform: translateX(0); }
+.sign-up-container { left: 50%; z-index: 2; opacity: 0; transform: translateX(20px); pointer-events: none; }
+
+.inner-card.active-state .sign-in-container { opacity: 0; transform: translateX(-20px); pointer-events: none; }
+.inner-card.active-state .sign-up-container { opacity: 1; transform: translateX(0); pointer-events: auto; }
+
+.overlay-wrapper {
+    position: absolute;
+    top: 0;
+    left: 50%; 
+    width: 60%; 
+    height: 100%;
+    overflow: hidden;
+    z-index: 10;
+    
+    transition: transform 0.6s ease-in-out, left 0.6s ease-in-out;
+    transform: skewX(-15deg);
+
+    border-left: 3px solid var(--neon-cyan);
+    border-right: 3px solid var(--neon-cyan);
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+.inner-card.active-state .overlay-wrapper {
+    left: -10%; 
+    transform: skewX(15deg);
+}
+
+.overlay-content {
+    position: absolute;
+    top: 0;
+    left: -30%;
+    width: 160%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--overlay-grad-1) 0%, var(--overlay-grad-2) 100%);
+    display: flex;
+    
+    transition: transform 0.6s ease-in-out;
+    transform: skewX(15deg); 
+}
+
+.inner-card.active-state .overlay-content {
+    transform: skewX(-15deg);
+}
+
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.6s ease-in-out;
+}
+
+.overlay-panel h1 {
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.overlay-left-panel { left: 30%; transform: translateX(-150%); }
+.overlay-right-panel { right: 30%; transform: translateX(0); }
+
+.inner-card.active-state .overlay-left-panel { transform: translateX(0); }
+.inner-card.active-state .overlay-right-panel { transform: translateX(150%); }
+
+
+h2 { 
+    color: #fff; 
+    margin-bottom: 35px; 
+    font-size: 2.2rem; 
+    font-weight: 700;
+}
+
+.input-group { 
+    position: relative; 
+    width: 85%;
+    margin-bottom: 20px; 
+}
+
+.input-group i { 
+    position: absolute; 
+    left: 20px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: var(--text-muted); 
+    font-size: 1.1rem;
+}
+
+.input-group input {
+    background-color: var(--input-bg); 
+    border: none; 
+    padding: 16px 20px 16px 50px;
+    width: 100%; 
+    border-radius: 30px;
+    color: #fff; 
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group input:focus { 
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.4); 
+}
+
+.submit-btn {
+    border-radius: 30px;
+    border: 1px solid var(--neon-cyan); 
+    background-color: transparent;
+    color: #fff; 
+    font-size: 0.95rem; 
+    font-weight: 700; 
+    padding: 15px 45px;
+    letter-spacing: 1px; 
+    cursor: pointer;
+    transition: all 0.2s ease-in;
+    margin-top: 10px; 
+    width: 85%;
+}
+
+.submit-btn:hover { 
+    background-color: rgba(0, 229, 255, 0.1); 
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); 
+}
+
+.submit-btn:active { 
+    transform: scale(0.97); 
+}
+
+.toggle-text { 
+    margin-top: 25px; 
+    color: var(--text-muted); 
+    font-size: 0.9rem; 
+    font-weight: 500;
+}
+
+.toggle-text a { 
+    color: var(--neon-cyan); 
+    text-decoration: none; 
+    font-weight: 700; 
+}
