@@ -55,11 +55,30 @@ form {
     align-items: center;
 }
 
-.sign-in-container { left: 0; z-index: 2; opacity: 1; transform: translateX(0); }
-.sign-up-container { left: 50%; z-index: 2; opacity: 0; transform: translateX(20px); pointer-events: none; }
+.sign-in-container {
+    left: 0;
+    z-index: 2;
+    opacity: 1;
+    transform: translateX(0);
+}
+.sign-up-container {
+    left: 50%;
+    z-index: 2;
+    opacity: 0;
+    transform: translateX(20px);
+    pointer-events: none;
+}
 
-.inner-card.active-state .sign-in-container { opacity: 0; transform: translateX(-20px); pointer-events: none; }
-.inner-card.active-state .sign-up-container { opacity: 1; transform: translateX(0); pointer-events: auto; }
+.inner-card.active-state .sign-in-container {
+    opacity: 0;
+    transform: translateX(-20px);
+    pointer-events: none;
+}
+.inner-card.active-state .sign-up-container {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
 
 .overlay-wrapper {
     position: absolute;
@@ -120,11 +139,21 @@ form {
     letter-spacing: 2px;
 }
 
-.overlay-left-panel { left: 30%; transform: translateX(-150%); }
-.overlay-right-panel { right: 30%; transform: translateX(0); }
+.overlay-left-panel {
+    left: 30%;
+    transform: translateX(-150%);
+}
+.overlay-right-panel {
+    right: 30%;
+    transform: translateX(0);
+}
 
-.inner-card.active-state .overlay-left-panel { transform: translateX(0); }
-.inner-card.active-state .overlay-right-panel { transform: translateX(150%); }
+.inner-card.active-state .overlay-left-panel {
+    transform: translateX(0);
+}
+.inner-card.active-state .overlay-right-panel {
+    transform: translateX(150%);
+}
 
 
 h2 { 
@@ -206,4 +235,5 @@ h2 {
     color: var(--neon-cyan); 
     text-decoration: none; 
     font-weight: 700; 
+
 }
