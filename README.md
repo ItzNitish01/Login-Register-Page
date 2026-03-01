@@ -22,4 +22,4 @@ If you want to run this project on your own machine, simply follow these steps:
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/ItzNitish01/Login-Register_page.git]
+   git clone https://github.com/ItzNitish01/Login-Register_page.git
